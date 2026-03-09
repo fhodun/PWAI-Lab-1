@@ -6,7 +6,6 @@
 //
 
 
-
 enum Operation: String, CaseIterable, Identifiable {
     case add = "+"
     case subtract = "-"
