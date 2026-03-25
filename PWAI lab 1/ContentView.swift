@@ -18,7 +18,7 @@ struct ContentView: View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Kalkulator")
+                    Text("Calculator")
                         .font(.largeTitle)
                         .fontWeight(.semibold)
                 }
@@ -26,7 +26,7 @@ struct ContentView: View {
                 GroupBox {
                     VStack(alignment: .leading, spacing: 16) {
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("Pierwsza liczba")
+                            Text("First number")
                                 .font(.headline)
                             
                             TextField("", text: $firstNumber)
@@ -35,10 +35,10 @@ struct ContentView: View {
                         
                         HStack(alignment: .bottom, spacing: 12) {
                             VStack(alignment: .leading, spacing: 6) {
-                                Text("Operacja")
+                                Text("Operation")
                                     .font(.headline)
                                 
-                                Picker("Operacja", selection: $selectedOperation) {
+                                Picker("Operation", selection: $selectedOperation) {
                                     ForEach(Operation.allCases) { operation in
                                         Text(operation.rawValue).tag(operation)
                                     }
@@ -53,7 +53,7 @@ struct ContentView: View {
                             .controlSize(.large)
                             
                             VStack(alignment: .leading, spacing: 6) {
-                                Text("Druga liczba")
+                                Text("Second number")
                                     .font(.headline)
                                 
                                 TextField("", text: $secondNumber)
@@ -62,7 +62,7 @@ struct ContentView: View {
                         }
                         
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("Wynik")
+                            Text("Result")
                                 .font(.headline)
                             
                             TextField("", text: $result)
@@ -80,13 +80,13 @@ struct ContentView: View {
                 }
                 
                 HStack(spacing: 12) {
-                    Button("Oblicz") {
+                    Button("Calculate") {
                         calculate()
                     }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
                     
-                    Button("Wyczyść") {
+                    Button("Clear") {
                         clear()
                     }
                     .buttonStyle(.bordered)
@@ -97,7 +97,7 @@ struct ContentView: View {
             }
             .padding(24)
             .frame(maxWidth: 560, maxHeight: .infinity, alignment: .topLeading)
-            .navigationTitle("Kalkulator")
+            .navigationTitle("Calculator")
         }
     }
     
@@ -113,7 +113,7 @@ struct ContentView: View {
         result = ""
         
         guard !firstNumber.isEmpty, !secondNumber.isEmpty else {
-            validationMessage = "Wypełnij oba pola."
+            validationMessage = "Fill in both fields."
             return
         }
         
@@ -122,7 +122,7 @@ struct ContentView: View {
         
         guard let first = Double(normalizedFirstNumber),
               let second = Double(normalizedSecondNumber) else {
-            validationMessage = "Wprowadź poprawne liczby."
+            validationMessage = "Enter valid numbers."
             return
         }
         
@@ -137,7 +137,7 @@ struct ContentView: View {
             calculationResult = first * second
         case .divide:
             guard second != 0 else {
-                validationMessage = "Nie można dzielić przez zero."
+                validationMessage = "Cannot divide by zero."
                 return
             }
             calculationResult = first / second

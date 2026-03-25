@@ -16,10 +16,10 @@ enum Operation: String, CaseIterable, Identifiable {
     
     var title: String {
         switch self {
-        case .add: return "Dodawanie"
-        case .subtract: return "Odejmowanie"
-        case .multiply: return "Mnożenie"
-        case .divide: return "Dzielenie"
+        case .add: return "Addition"
+        case .subtract: return "Subtraction"
+        case .multiply: return "Multiplication"
+        case .divide: return "Division"
         }
     }
 }
